@@ -155,6 +155,27 @@ Split on **year of initiation** (no year of conclusion in the data).
 **Disagreement with CV** In CV neither model beat prior-only (D-07). Likely causes: small samples, and a 2014–18 cluster of similar cases (ECT renewable-energy claims). To be examined in error analysis; no model changes.
 **Model used for comparison with LLMs** logreg, chosen by CV before the test set was opened. gbm reported alongside in Table 1.
 **Manual check** logreg correct predictions counted: 137 / 225 = 0.609 ✔
+
+---
+## D-09 · 2026-11-24 · LLMs for Phase 3
+
+**Choice** Two models, zero-shot only, one call per test case (225 × 2 = 450 calls).
+- OpenAI `gpt-6.1-terra` via API. Temperature cannot be set (only the default, 1, is accepted); the API returns no dated version, so model name and run date are recorded per call.
+- Meta `llama3.1:8b` run locally via Ollama 0.6.3 (Ollama ID 46e0c10c039e; 8.0B parameters; Q4_K_M quantization; context 131,072; released 2024-07-23), temperature 0.
+**Reason** A commercial API model and an open-weights model anyone can run for free; two different developers, so findings are not about one vendor. Llama's fixed weights make its part fully reproducible.
+**Stability check** Because GPT's temperature cannot be fixed, 20 random test cases are run a second time to measure agreement in predicted direction and the mean change in confidence.
+**Deferred** Few-shot condition (time constraint).
+**Limitations** The two models differ in size as well as developer, so differences cannot be attributed to either alone. Both models may have seen outcomes of 2014–18 cases in training (Llama released 2024-07); see LIMITATIONS.
+
+---
+
+## D-10 · 2026-11-24 · From LLM answers to probabilities
+
+**Rule** The answer gives a predicted side and a confidence (0–100). P(investor wins) = confidence/100 if the prediction is "investor", and 1 − confidence/100 if it is "state". Example: "state, 80" → 0.20.
+**Parsing** Case-insensitive search for `PREDICTION:` (investor|state) and `CONFIDENCE:` (an integer 0–100) anywhere in the answer. If either is missing or out of range, the case is recorded as a parse failure; if the model declines to predict, as a refusal. Both are excluded from calibration metrics and counted in results/llm_parse_summary.csv.
+**Comparison set** Calibration is compared on cases where both models parsed, and the logistic model is evaluated on the same cases.
+**Manual check** [ ]
+
 ---
 <!-- Template for new entries
 
