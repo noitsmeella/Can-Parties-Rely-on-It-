@@ -174,7 +174,7 @@ Split on **year of initiation** (no year of conclusion in the data).
 **Rule** The answer gives a predicted side and a confidence (0–100). P(investor wins) = confidence/100 if the prediction is "investor", and 1 − confidence/100 if it is "state". Example: "state, 80" → 0.20.
 **Parsing** Case-insensitive search for `PREDICTION:` (investor|state) and `CONFIDENCE:` (an integer 0–100) anywhere in the answer. If either is missing or out of range, the case is recorded as a parse failure; if the model declines to predict, as a refusal. Both are excluded from calibration metrics and counted in results/llm_parse_summary.csv.
 **Comparison set** Calibration is compared on cases where both models parsed, and the logistic model is evaluated on the same cases.
-**Manual check** [ ]
+**Manual check** 3 random run-1 answers (random_state=7) checked by hand against their raw text: prediction, confidence and P(investor) all match ✔
 
 ---
 <!-- Template for new entries

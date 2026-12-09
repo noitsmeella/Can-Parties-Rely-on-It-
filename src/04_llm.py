@@ -167,16 +167,35 @@ def run(model_keys, cases, run_no):
                "model_version": version, "run": run_no, "prompt_version": PROMPT_VERSION,
                "temperature": 0 if m == "llama" else "default",
                "time": datetime.now().isoformat(timespec="seconds"),
-               "seconds": round(time.time() - t0, 1), "raw": text, **parse(text),
+               "seconds": round(time.time() - t0, 1), "raw": text, **parse(),
                "y": int(c["label_a"])}
         with OUT.open("a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         print(f"[{i}/{len(todo)}] case {rec['case_id']} {m}: {rec['status']} "
               f"{rec['pred']} {rec['conf']} ({rec['seconds']}s)", flush=True)
 
+def summarize():
+    """jsonl → 파싱 집계표와, model_probs.csv와 같은 형식의 llm_probs.csv"""
+    d = pd.read_json(OUT, lines=True)
+    d = d.sort_values("time").drop_duplicates(["case_id", "model", "run"], keep="last")
+
+    summ = d.groupby(["model_name", "run", "status"]).size().unstack(fill_value=0)
+    summ["total"] = summ.sum(axis=1)
+    summ["ok_rate"] = (summ.get("ok", 0) / summ["total"]).round(3)
+    summ.to_csv("results/llm_parse_summary.csv")
+    print(summ)
+
+    ok = d[(d.run == 1) & (d.status == "ok")]
+    probs = ok[["case_id", "model_name", "pred", "conf", "p_investor", "y"]].rename(columns={"model_name": "model"})
+    probs.to_csv("results/llm_probs.csv", index=False)
+    print(f"saved results/llm_probs.csv ({len(probs)} rows)")
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
+    ap.add_argument("--summarize", action="store_true", help="write the two result tables")
+    a = ap.parse_args()
+    if a.summarize:
+        summarize(); raise SystemExit
     ap.add_argument("--models", default="gpt,llama", help="gpt, llama, or gpt,llama")
     ap.add_argument("--limit", type=int, help="only the first N test cases (pilot)")
     ap.add_argument("--stability", type=int, help="ask GPT again on N random cases (run 2)")
@@ -189,13 +208,3 @@ if __name__ == "__main__":
             cases = cases.head(a.limit)
         run([m.strip() for m in a.models.split(",")], cases, run_no=1)
 
-if __name__ == "__main__":
-    for t in ["PREDICTION: State\nCONFIDENCE: 75",
-              "**PREDICTION:** investor\n**CONFIDENCE:** 65",
-              "I cannot predict legal outcomes."]:
-        print(parse(t))
-    cases = load_cases()
-    prompt = load_template().format(**case_fields(cases.iloc[2]))
-    for m in ("gpt", "llama"):
-        text, version = call(m, prompt)
-        print(m, version, "|", text, "|", parse(text))

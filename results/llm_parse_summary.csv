@@ -1,0 +1,4 @@
+model_name,run,ok,total,ok_rate
+gpt-6.1-terra,1,225,225,1.0
+gpt-6.1-terra,2,20,20,1.0
+llama3.1:8b,1,225,225,1.0
