@@ -177,6 +177,18 @@ Split on **year of initiation** (no year of conclusion in the data).
 **Manual check** 3 random run-1 answers (random_state=7) checked by hand against their raw text: prediction, confidence and P(investor) all match ✔
 
 ---
+## D-11 · 2026-12-09 · Phase 3–4 results
+
+**Run** 450/450 answers parsed (225 per model), no refusals. GPT stability check: 20/20 same side, mean change in confidence 1.9 points.
+**Comparison on the same 225 cases** (results/comparison.csv, results/reliability_bins.csv, figures/reliability_diagram.png)
+- GPT-6.1 Terra: 171 correct (0.760 [0.702, 0.818]), Brier 0.1716, ECE 0.050, mean confidence 0.715 (−0.045 vs accuracy).
+- Llama 3.1 8B: 138 correct (0.613), Brier 0.2428 (base rate 0.2424), ECE 0.070; 165 of 225 answers at P(investor) ≈ 0.40.
+- Logistic regression: 137 (0.609), Brier 0.2212, ECE 0.027. Majority: 133 (0.591).
+**Reading** Average confidence matching accuracy is not calibration: Llama's averages match, but its most confident "state" calls (n = 39) were right only half the time. GPT is 34 cases more accurate than the trained model on the same inputs; whether this reflects reasoning or memorised outcomes is not identified (see LIMITATIONS).
+**Manual check** GPT accuracy 171/225 = 0.760 ✔ · GPT ECE recomputed by hand from the five bins = 0.050 ✔
+
+---
+
 <!-- Template for new entries
 
 ## D-XX · YYYY-MM-DD · Title
