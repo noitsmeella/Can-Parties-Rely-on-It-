@@ -1,7 +1,5 @@
 # Can Parties Rely on It?
 
-**AI outcome predictions and the duty to verify in investment arbitration**
-
 > Status: **complete** (December 2026). Data, code, prompts, raw model answers and every modelling decision are in this repository.
 
 ## Research question
