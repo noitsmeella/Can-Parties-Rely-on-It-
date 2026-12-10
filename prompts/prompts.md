@@ -4,7 +4,7 @@ All prompts are sent as a single user message, identical for both models.
 Placeholders in `{braces}` are filled by `src/04_llm.py` (see the table below).
 
 
-## v1 · 2026-11-25
+## v1 · 2026-12-08
 
 ### Template (zero-shot)
 
@@ -45,4 +45,4 @@ CONFIDENCE: an integer from 50 to 100
 Case name, party names, year of decision, amount awarded, breaches found, any text of the award.
 
 ### Change log
-- v1 (2026-11-25): first version.
+- v1 (2026-12-08): first version, used for the pilot and the full run.
